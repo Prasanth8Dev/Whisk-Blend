@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --chocolate: #3D1C00;
+  --mocha:     #6B3A1F;
+  --caramel:   #C4782A;
+  --cream:     #FFF8EF;
+  --beige:     #F2E4CF;
+  --blush:     #E8B4A0;
+}
+
+/* ─── Base ─────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--chocolate);
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Selection ─────────────────────────────────── */
+::selection {
+  background-color: #C4782A44;
+  color: var(--chocolate);
+}
+
+/* ─── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar        { width: 8px; }
+::-webkit-scrollbar-track  { background: var(--cream); }
+::-webkit-scrollbar-thumb  { background: var(--caramel); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--mocha); }
+
+/* ─── Typography helpers ─────────────────────────── */
+.heading-serif {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+/* ─── Section fade-in (scroll-driven fallback) ───── */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.section-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Marquee ────────────────────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* ─── Glow CTA ───────────────────────────────────── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 12px 2px #C4782A55; }
+  50%       { box-shadow: 0 0 28px 8px #C4782Aaa; }
+}
+.btn-glow { animation: glow-pulse 2.4s ease-in-out infinite; }
+
+/* ─── Form focus glow ────────────────────────────── */
+.input-field {
+  @apply w-full rounded-xl border-2 border-beige bg-white px-4 py-3
+         text-chocolate-900 placeholder-chocolate-900/40
+         outline-none transition-all duration-300
+         focus:border-caramel focus:ring-4 focus:ring-caramel/20;
+}
+
+/* ─── Card hover ─────────────────────────────────── */
+.product-card {
+  @apply relative overflow-hidden rounded-2xl bg-white shadow-warm
+         transition-all duration-500 cursor-pointer;
+}
+.product-card:hover {
+  @apply shadow-warm-lg -translate-y-1;
+}
+.product-card:hover .card-img {
+  transform: scale(1.07);
+}
+.card-img {
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ─── Ripple ─────────────────────────────────────── */
+@keyframes ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+.ripple-btn {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-btn .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+  animation: ripple 0.6s linear forwards;
+  pointer-events: none;
+}
